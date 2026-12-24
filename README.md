@@ -1,5 +1,7 @@
 # Docker Learning Lab
 
+[![CI](https://github.com/haseebahmad60/docker-learning-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/haseebahmad60/docker-learning-lab/actions/workflows/ci.yml)
+
 A seven-day hands-on introduction to Docker. The repository records the commands, small Python services, Dockerfiles, volumes, networks, and Compose configurations I used while learning container fundamentals.
 
 This is a learning journal rather than a production deployment template.

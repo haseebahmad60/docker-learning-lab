@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  capstone:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: week1/day7
+    steps:
+      - uses: actions/checkout@v4
+      - run: cp .env.example .env
+      - run: docker compose up --build --detach
+      - name: Check that the API answers
+        run: curl --fail --silent --show-error --retry 15 --retry-delay 2 --retry-all-errors http://localhost:5000/
+      - name: Check that PostgreSQL accepts connections
+        run: timeout 60 sh -c 'until docker compose exec -T db pg_isready -U postgres; do sleep 2; done'
+      - if: failure()
+        run: docker compose logs
